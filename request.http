@@ -1,0 +1,58 @@
+GET http://localhost:3000/books HTTP/1.1
+
+###
+GET http://localhost:3000/books/3 HTTP/1.1
+
+###
+POST http://localhost:3000/books HTTP/1.1
+Content-Type: application/json
+
+{
+    "name": "Todas esas cosas que te diré mañana",
+    "author": "Elisabet Bernavent",
+    "year": 2022
+}
+
+###
+PUT http://localhost:3000/books/4 HTTP/1.1
+Content-Type: application/json
+
+{
+    "year": 2022
+}
+
+###
+DELETE http://localhost:3000/books/4 HTTP/1.1
+
+//Users
+
+###
+POST http://localhost:3000/users HTTP/1.1
+Content-Type: application/json
+
+{
+    "userName": "Andres",
+    "userLastName": "Múnera",
+    "userIdDocument": "1156598453",
+    "cellphone": "3007509456"
+}
+
+###
+GET http://localhost:3000/users/ HTTP/1.1
+
+###
+GET http://localhost:3000/users/2 HTTP/1.1
+
+###
+PUT http://localhost:3000/users/2 HTTP/1.1
+Content-Type: application/json
+
+{
+    "userName": "Andres",
+    "userLastName": "Múnera",
+    "userIdDocument": "1156598453",
+    "cellphone": "3007509456"
+}
+
+###
+DELETE http://localhost:3000/users/5 HTTP/1.1

@@ -1,0 +1,41 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  userId         Int      @id @default(autoincrement())
+  userName       String   @db.VarChar(100)
+  userLastName   String   @db.VarChar(100)
+  userIdDocument String   @unique @db.VarChar(20)
+  cellphone      String?  @db.VarChar(20)
+  createDate     DateTime @default(now())
+
+  sales          Sale[]
+}
+
+model Product {
+  productId   Int      @id @default(autoincrement())
+  productName String   @unique @db.VarChar(100)
+  stock       Int      @default(0)
+  price       Decimal  @db.Decimal(10, 2)
+
+  sales       Sale[]
+}
+
+model Sale {
+  saleId    Int      @id @default(autoincrement())
+  amount    Int      @default(0)
+  total     Decimal  @db.Decimal(10, 2)
+  saleDate  DateTime @default(now())
+
+  userId    Int
+  productId Int
+
+  user      User     @relation(fields: [userId], references: [userId])
+  product   Product  @relation(fields: [productId], references: [productId])
+}
